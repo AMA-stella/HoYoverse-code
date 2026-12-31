@@ -2,6 +2,10 @@
 name: Update Codes
 
 on:
+  push:
+    paths:
+      - "scripts/scrape_codes.py"
+      - ".github/workflows/update-codes.yml"
   workflow_dispatch:
   schedule:
     - cron: "0 * * * *"
