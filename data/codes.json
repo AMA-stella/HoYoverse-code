@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:15:57.555014+00:00",
+  "updatedAt": "2026-12-31T13:33:06.459791+00:00",
   "codes": [
     {
       "game": "genshin",
@@ -215,6 +215,262 @@
       "expiry": null,
       "sourceName": "GameWith",
       "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "zzz",
+      "code": "WITHCECILIA",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 300
+        },
+        {
+          "name": "ディニー",
+          "quantity": 30000
+        },
+        {
+          "name": "ベテラン調査員の記録",
+          "quantity": 2
+        },
+        {
+          "name": "音動機用エネルギーモジュール",
+          "quantity": 3
+        },
+        {
+          "name": "ディニー",
+          "quantity": 20000
+        },
+        {
+          "name": "音動機用エネルギーモジュール",
+          "quantity": 1
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
+    },
+    {
+      "game": "zzz",
+      "code": "SEASUNBRINGER",
+      "rewards": [
+        {
+          "name": "ディニー",
+          "quantity": 20000
+        },
+        {
+          "name": "音動機用エネルギーモジュール",
+          "quantity": 1
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 60
+        },
+        {
+          "name": "ディニー",
+          "quantity": 6666
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 50
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
+    },
+    {
+      "game": "zzz",
+      "code": "ZZZ34SUNBRINGER",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 60
+        },
+        {
+          "name": "ディニー",
+          "quantity": 6666
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 50
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
+    },
+    {
+      "game": "zzz",
+      "code": "ZZZHSRCOLLAB",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 50
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
+    },
+    {
+      "game": "zzz",
+      "code": "HOLLOWRUN34",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
+    },
+    {
+      "game": "zzz",
+      "code": "INKSHIFT34",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 50
+        },
+        {
+          "name": "正式調査員の記録",
+          "quantity": 2
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
+    },
+    {
+      "game": "zzz",
+      "code": "LEVELUP34",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 20
+        },
+        {
+          "name": "ディニー",
+          "quantity": 2222
+        },
+        {
+          "name": "ポリクローム",
+          "quantity": 50
+        },
+        {
+          "name": "正式調査員の記録",
+          "quantity": 2
+        },
+        {
+          "name": "周波数変換型音動機電源",
+          "quantity": 3
+        },
+        {
+          "name": "ボンプ用アルゴリズムモジュール",
+          "quantity": 1
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
+    },
+    {
+      "game": "zzz",
+      "code": "ZENLESSGIFT",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 50
+        },
+        {
+          "name": "正式調査員の記録",
+          "quantity": 2
+        },
+        {
+          "name": "周波数変換型音動機電源",
+          "quantity": 3
+        },
+        {
+          "name": "ボンプ用アルゴリズムモジュール",
+          "quantity": 1
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
     },
     {
       "game": "hsr",
