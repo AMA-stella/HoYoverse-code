@@ -32,7 +32,7 @@ def fetch(game, url, label):
     if start < 0: start = text.find("交換コード(シリアルコード)一覧")
     if start < 0: start = text.find("シリアルコード一覧")
     section = text[start:] if start >= 0 else text
-    for marker in ("期限切れの交換コード", "使用不可能になったコード"):
+    for marker in ("期限切れの交換コード",):
         pos = section.find(marker)
         if pos > 0: section = section[:pos]
     found = []
@@ -59,6 +59,7 @@ def fetch(game, url, label):
             "expiry": None, "sourceName": "GameWith",
             "sourceUrl": url
         })
+    print("Found", len(found), "codes for", label)
     return found
 
 def main():
