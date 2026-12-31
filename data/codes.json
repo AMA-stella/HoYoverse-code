@@ -1,4 +1,319 @@
 {
-  "updatedAt": null,
-  "codes": []
+  "updatedAt": "2026-12-31T13:15:57.555014+00:00",
+  "codes": [
+    {
+      "game": "genshin",
+      "code": "HAPPYNEWYEAR",
+      "rewards": [
+        {
+          "name": "モラ",
+          "quantity": 20000
+        },
+        {
+          "name": "大英雄の経験",
+          "quantity": 3
+        },
+        {
+          "name": "永冬の恩寵",
+          "quantity": 1
+        },
+        {
+          "name": "朝の秩序",
+          "quantity": 1
+        },
+        {
+          "name": "エネルギー補給食",
+          "quantity": 1
+        },
+        {
+          "name": "鱗光のアリア",
+          "quantity": 1
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "genshin",
+      "code": "ULBBS93Q1I7R",
+      "rewards": [
+        {
+          "name": "モラ",
+          "quantity": 10000
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 10
+        },
+        {
+          "name": "仕上げ用良鉱",
+          "quantity": 5
+        },
+        {
+          "name": "魚肉の焼き麺",
+          "quantity": 5
+        },
+        {
+          "name": "椒椒鶏",
+          "quantity": 5
+        },
+        {
+          "name": "モラ",
+          "quantity": 20000
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "genshin",
+      "code": "AMONGSNEZHNAYA",
+      "rewards": [
+        {
+          "name": "モラ",
+          "quantity": 20000
+        },
+        {
+          "name": "大英雄の経験",
+          "quantity": 3
+        },
+        {
+          "name": "アイススグリのアイスクリーム",
+          "quantity": 1
+        },
+        {
+          "name": "ミントゼリー",
+          "quantity": 1
+        },
+        {
+          "name": "原石",
+          "quantity": 40
+        },
+        {
+          "name": "モラ",
+          "quantity": 20000
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "genshin",
+      "code": "GS73XOQOTQ",
+      "rewards": [
+        {
+          "name": "モラ",
+          "quantity": 30000
+        },
+        {
+          "name": "大英雄の経験",
+          "quantity": 3
+        },
+        {
+          "name": "仕上げ用魔鉱",
+          "quantity": 5
+        },
+        {
+          "name": "原石",
+          "quantity": 60
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 5
+        },
+        {
+          "name": "原石",
+          "quantity": 60
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "genshin",
+      "code": "BDDXLL2RKD9S",
+      "rewards": [
+        {
+          "name": "原石",
+          "quantity": 60
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 5
+        },
+        {
+          "name": "原石",
+          "quantity": 60
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 5
+        },
+        {
+          "name": "原石",
+          "quantity": 60
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 5
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "genshin",
+      "code": "PJ2KEBRAYSRM",
+      "rewards": [
+        {
+          "name": "原石",
+          "quantity": 60
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 5
+        },
+        {
+          "name": "原石",
+          "quantity": 60
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 5
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "genshin",
+      "code": "GENSHINGIFT",
+      "rewards": [
+        {
+          "name": "原石",
+          "quantity": 60
+        },
+        {
+          "name": "冒険家の経験",
+          "quantity": 5
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "genshin",
+      "code": "COGNOSPHERE",
+      "rewards": [],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
+    },
+    {
+      "game": "hsr",
+      "code": "IFYOUAREREADINGTHIS",
+      "rewards": [
+        {
+          "name": "星玉",
+          "quantity": 60
+        },
+        {
+          "name": "燃料",
+          "quantity": 1
+        },
+        {
+          "name": "星玉",
+          "quantity": 60
+        },
+        {
+          "name": "燃料",
+          "quantity": 1
+        },
+        {
+          "name": "英雄の変数",
+          "quantity": 1
+        },
+        {
+          "name": "星玉",
+          "quantity": 60
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/houkaistarrail/article/show/396232"
+    },
+    {
+      "game": "hsr",
+      "code": "CREATIONNYMPH",
+      "rewards": [
+        {
+          "name": "星玉",
+          "quantity": 60
+        },
+        {
+          "name": "燃料",
+          "quantity": 1
+        },
+        {
+          "name": "英雄の変数",
+          "quantity": 1
+        },
+        {
+          "name": "星玉",
+          "quantity": 60
+        },
+        {
+          "name": "燃料",
+          "quantity": 1
+        },
+        {
+          "name": "星玉",
+          "quantity": 50
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/houkaistarrail/article/show/396232"
+    },
+    {
+      "game": "hsr",
+      "code": "STARRAILGIFT",
+      "rewards": [
+        {
+          "name": "星玉",
+          "quantity": 50
+        },
+        {
+          "name": "漫遊指南",
+          "quantity": 2
+        },
+        {
+          "name": "缶入りカコカーラ",
+          "quantity": 5
+        },
+        {
+          "name": "信用ポイント",
+          "quantity": 10000
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/houkaistarrail/article/show/396232"
+    },
+    {
+      "game": "hsr",
+      "code": "COGNOSPHERE",
+      "rewards": [],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/houkaistarrail/article/show/396232"
+    }
+  ]
 }
