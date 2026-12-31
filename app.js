@@ -1,10 +1,7 @@
 const GAMES = {
-  genshin:{label:"原神",source:"https://gamewith.jp/genshin/article/show/231856",redeem:"https://genshin.hoyoverse.com/ja/gift?code=",items:{
-    "原石":"assets/icons/primogem.png","モラ":"assets/icons/mora.png","大英雄の経験":"assets/icons/hero-wits.png","冒険家の経験":"assets/icons/adventurer-exp.png","仕上げ用魔鉱":"assets/icons/mystic-ore.png","仕上げ用良鉱":"assets/icons/fine-ore.png"}},
-  zzz:{label:"ゼンゼロ",source:"https://gamewith.jp/zenless/452252",redeem:"https://zenless.hoyoverse.com/redemption?code=",items:{
-    "ポリクローム":"assets/icons/polychrome.png","ディニー":"assets/icons/denny.png","ベテラン調査員の記録":"assets/icons/senior-investigator.png","正式調査員の記録":"assets/icons/official-investigator.png","音動機用エネルギーモジュール":"assets/icons/w-engine-module.png"}},
-  hsr:{label:"スタレ",source:"https://gamewith.jp/houkaistarrail/article/show/396232",redeem:"https://hsr.hoyoverse.com/gift?code=",items:{
-    "星玉":"assets/icons/stellar-jade.png","信用ポイント":"assets/icons/credits.png","漫遊指南":"assets/icons/traveler-guide.png","燃料":"assets/icons/fuel.png","精製エーテル":"assets/icons/refined-aether.png"}}
+  genshin:{label:"原神",source:"https://gamewith.jp/genshin/article/show/231856",redeem:"https://genshin.hoyoverse.com/ja/gift?code="},
+  zzz:{label:"ゼンゼロ",source:"https://gamewith.jp/zenless/452252",redeem:"https://zenless.hoyoverse.com/redemption?code="},
+  hsr:{label:"スタレ",source:"https://gamewith.jp/houkaistarrail/article/show/396232",redeem:"https://hsr.hoyoverse.com/gift?code="}
 };
 const $=s=>document.querySelector(s);
 const today=()=>new Date().toISOString();
@@ -74,7 +71,7 @@ function renderCards(){
   if(!(c.rewards||[]).length)rewards.innerHTML='<span class="small-muted">報酬情報なし</span>';
   const expiry=c.expiry?`期限：${new Date(c.expiry).toLocaleString("ja-JP")}`:"期限：不明";
   node.querySelector(".card-meta").textContent=expiry+(c.sourceName?` · 取得元：${c.sourceName}`:"");
-  const redeem=node.querySelector(".redeem-btn");redeem.addEventListener("click",()=>window.open(GAMES[c.game].redeem+encodeURIComponent(c.code),"_blank","noopener"));
+  const redeem=node.querySelector(".redeem-btn");redeem.addEventListener("click",()=>{window.open(GAMES[c.game].redeem+encodeURIComponent(c.code),"_blank","noopener");if(!c.claimed){c.claimed=true;c.claimedAt=today();save();render();}});
   const claim=node.querySelector(".claim-btn");claim.textContent=c.claimed?"未交換に戻す":"交換済みにする";claim.addEventListener("click",()=>{c.claimed=!c.claimed;c.claimedAt=c.claimed?today():null;save();render()});
   const source=node.querySelector(".card-source");if(c.sourceUrl)source.innerHTML=`<a href="${safeText(c.sourceUrl)}" target="_blank" rel="noopener">情報元を確認 ↗</a>`;
   root.append(node);
