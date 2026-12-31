@@ -110,7 +110,6 @@ function init(){
  read();$("#gameTabs").addEventListener("click",e=>{const b=e.target.closest("[data-game]");if(b)setGame(b.dataset.game)});
  $("#viewTabs").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;view=b.dataset.view;document.querySelectorAll(".view-tab").forEach(x=>x.classList.toggle("active",x===b));renderCards()});
  $("#refreshBtn").onclick=refresh;$("#searchInput").oninput=renderCards;$("#sortSelect").onchange=renderCards;
- $("#bulkClaimBtn").onclick=()=>{const q=$("#searchInput").value.toLowerCase();const targets=getGameCodes().filter(c=>!c.claimed&&!isExpired(c)&&(!q||[c.code,...(c.rewards||[]).map(r=>r.name)].join(" ").toLowerCase().includes(q)));if(!targets.length)return alert("交換済みに変更できるコードはありません");if(!confirm(`表示中の未交換コード ${targets.length}件を、まとめて交換済みにしますか？`))return;targets.forEach(c=>{c.claimed=true;c.claimedAt=today()});save();render()};
  $("#addBtn").onclick=openAdd;$("#exportBtn").onclick=exportBackup;$("#importFile").onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);
  $("#settingsBtn").onclick=()=>$("#settingsDialog").showModal();
  $("#closeCodeDialog").onclick=()=>$("#codeDialog").close();
