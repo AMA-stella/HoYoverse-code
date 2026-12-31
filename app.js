@@ -96,10 +96,10 @@ async function refresh(){
 }
 function addManual(c){const id=`${c.game}:${c.code.toUpperCase()}`;if(data.codes.some(x=>x.id===id))return alert("このコードは登録済みです");data.codes.push({...c,id,sourceName:"手動追加",addedAt:today(),discoveredAt:today(),claimed:false});save();render()}
 function applyBackground(){
- const p=prefs[game]||{};const bg=$("#backdrop");bg.style.backgroundColor=p.color||"#11131b";bg.style.backgroundImage=p.image?`url("${p.image}")`:"none";document.documentElement.style.setProperty("--bg-blur",(p.blur||0)+"px");
+ const p=prefs[game]||{};const bg=$("#backdrop");bg.style.backgroundColor=p.color||"#11131b";bg.style.backgroundImage=p.image?`url("${p.image}")`:"none";bg.style.backgroundPosition=`${p.posX??50}% ${p.posY??50}%`;bg.style.transform=`scale(${(Number(p.zoom)||103)/100})`;document.documentElement.style.setProperty("--bg-blur",(p.blur||0)+"px");
  document.documentElement.style.setProperty("--panel-alpha",(p.alpha||94)/100);
  document.body.classList.toggle("light",p.dark===false);document.body.style.setProperty("--panel",`rgba(${p.dark===false?"255,255,255":"26,29,41"},${(p.alpha||94)/100})`);
- $("#darkToggle").checked=p.dark!==false;$("#backgroundColor").value=p.color||"#11131b";$("#overlayRange").value=p.alpha||94;$("#blurRange").value=p.blur||0;
+ $("#darkToggle").checked=p.dark!==false;$("#backgroundColor").value=p.color||"#11131b";$("#overlayRange").value=p.alpha||94;$("#blurRange").value=p.blur||0;$("#cropZoom").value=p.zoom||103;$("#cropX").value=p.posX??50;$("#cropY").value=p.posY??50;$("#cropZoomValue").textContent=(p.zoom||103)+"%";$("#cropXValue").textContent=(p.posX??50)+"%";$("#cropYValue").textContent=(p.posY??50)+"%";
 }
 function updatePref(k,v){prefs[game]={...(prefs[game]||{}),[k]:v};savePrefs();applyBackground()}
 function exportBackup(){const blob=new Blob([JSON.stringify({data,prefs},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hoyo-code-manager-backup.json";a.click();URL.revokeObjectURL(a.href)}
@@ -110,12 +110,12 @@ function init(){
  read();$("#gameTabs").addEventListener("click",e=>{const b=e.target.closest("[data-game]");if(b)setGame(b.dataset.game)});
  $("#viewTabs").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;view=b.dataset.view;document.querySelectorAll(".view-tab").forEach(x=>x.classList.toggle("active",x===b));renderCards()});
  $("#refreshBtn").onclick=refresh;$("#searchInput").oninput=renderCards;$("#sortSelect").onchange=renderCards;
- $("#bulkClaimBtn").onclick=()=>{const q=$("#searchInput").value.toLowerCase();getGameCodes().filter(c=>!c.claimed&&!isExpired(c)&&(!q||[c.code,...(c.rewards||[]).map(r=>r.name)].join(" ").toLowerCase().includes(q))).forEach(c=>{c.claimed=true;c.claimedAt=today()});save();render()};
+ $("#bulkClaimBtn").onclick=()=>{const q=$("#searchInput").value.toLowerCase();const targets=getGameCodes().filter(c=>!c.claimed&&!isExpired(c)&&(!q||[c.code,...(c.rewards||[]).map(r=>r.name)].join(" ").toLowerCase().includes(q)));if(!targets.length)return alert("交換済みに変更できるコードはありません");if(!confirm(`表示中の未交換コード ${targets.length}件を、まとめて交換済みにしますか？`))return;targets.forEach(c=>{c.claimed=true;c.claimedAt=today()});save();render()};
  $("#addBtn").onclick=openAdd;$("#exportBtn").onclick=exportBackup;$("#importFile").onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);
  $("#settingsBtn").onclick=()=>$("#settingsDialog").showModal();
  $("#closeCodeDialog").onclick=()=>$("#codeDialog").close();
  $("#codeForm").onsubmit=e=>{e.preventDefault();const c=$("#formCode").value.trim().toUpperCase();if(!c)return;addManual({game:$("#formGame").value,code:c,rewards:parseRewards($("#formRewards").value),expiry:$("#formExpiry").value?new Date($("#formExpiry").value).toISOString():null,sourceUrl:$("#formSource").value||null});$("#codeDialog").close()};
- $("#darkToggle").onchange=e=>updatePref("dark",e.target.checked);$("#backgroundColor").oninput=e=>updatePref("color",e.target.value);$("#overlayRange").oninput=e=>updatePref("alpha",Number(e.target.value));$("#blurRange").oninput=e=>updatePref("blur",Number(e.target.value));
+ $("#darkToggle").onchange=e=>updatePref("dark",e.target.checked);$("#backgroundColor").oninput=e=>updatePref("color",e.target.value);$("#overlayRange").oninput=e=>updatePref("alpha",Number(e.target.value));$("#blurRange").oninput=e=>updatePref("blur",Number(e.target.value));$("#cropZoom").oninput=e=>{const v=Number(e.target.value);$("#cropZoomValue").textContent=v+"%";updatePref("zoom",v)};$("#cropX").oninput=e=>{const v=Number(e.target.value);$("#cropXValue").textContent=v+"%";updatePref("posX",v)};$("#cropY").oninput=e=>{const v=Number(e.target.value);$("#cropYValue").textContent=v+"%";updatePref("posY",v)};$("#resetCropBtn").onclick=()=>{updatePref("zoom",103);updatePref("posX",50);updatePref("posY",50)};
  $("#backgroundFile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024)return alert("背景画像は3MB以下にしてください");const r=new FileReader();r.onload=()=>updatePref("image",r.result);r.readAsDataURL(f)};
  $("#resetBackgroundBtn").onclick=()=>{delete prefs[game];savePrefs();applyBackground()};
  $("#notifyBtn").onclick=async()=>{if(!("Notification"in window))return alert("このブラウザは通知に対応していません");const p=await Notification.requestPermission();alert(p==="granted"?"通知を許可しました":"通知は許可されませんでした")};
