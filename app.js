@@ -17,8 +17,14 @@ const savePrefs=()=>localStorage.setItem(prefKey,JSON.stringify(prefs));
 const isExpired=c=>c.expiry && new Date(c.expiry).getTime()<Date.now();
 const isNew=c=>c.discoveredAt && Date.now()-new Date(c.discoveredAt).getTime()<7*864e5;
 function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function iconFor(item){return GAMES[game].items[item]||"assets/icons/item-generic.svg";}
-function setGame(g){game=g;document.querySelectorAll(".game-tab").forEach(b=>b.classList.toggle("active",b.dataset.game===g));$("#sourceLink").href=GAMES[g].source;$("#iconGuide").innerHTML=Object.entries(GAMES[g].items).map(([n,src])=>`<div class="guide-item"><img src="${src}" onerror="this.src='assets/icons/item-generic.svg'"><span>${safeText(n)}</span></div>`).join("");applyBackground();render();}
+function setGame(g){game=g;document.querySelectorAll(".game-tab").forEach(b=>b.classList.toggle("active",b.dataset.game===g));$("#sourceLink").href=GAMES[g].source;applyBackground();render();}
+function rewardCategory(name){
+ const n=String(name||"");
+ if(["原石","ポリクローム","星玉"].includes(n)||/ガチャ石|召喚通貨/.test(n))return "ガチャ石";
+ if(["モラ","ディニー","信用ポイント"].includes(n)||/通貨|コイン|クレジット/.test(n))return "お金";
+ if(/経験|魔鉱|調査員|エネルギーモジュール|漫遊指南|精製エーテル|強化|育成|突破|素材/.test(n)||n==="燃料")return "強化素材";
+ return "その他";
+}
 function getGameCodes(){return data.codes.filter(c=>c.game===game);}
 function render(){
  const all=getGameCodes(),active=all.filter(c=>!c.claimed&&!isExpired(c)),claimed=all.filter(c=>c.claimed),expired=all.filter(isExpired);
@@ -27,9 +33,20 @@ function render(){
  $("#statusLine").textContent=data.updatedAt?`最終更新：${new Date(data.updatedAt).toLocaleString("ja-JP")} ／ ${all.length}件`:"データ未更新。更新ボタンで最新データを取得できます。";
 }
 function renderTotals(codes){
- const sums={};codes.forEach(c=>(c.rewards||[]).forEach(r=>{if(r.name&&Number(r.quantity)>0)sums[r.name]=(sums[r.name]||0)+Number(r.quantity)}));
+ const groups={"ガチャ石":{},"お金":{},"強化素材":{},"その他":{}};
+ codes.forEach(c=>(c.rewards||[]).forEach(r=>{
+  if(!r.name||!(Number(r.quantity)>0))return;
+  const group=rewardCategory(r.name);groups[group][r.name]=(groups[group][r.name]||0)+Number(r.quantity);
+ }));
  const root=$("#totals");root.innerHTML="";
- Object.entries(sums).forEach(([name,n])=>{const el=document.createElement("div");el.className="total-item";el.innerHTML=`<img src="${iconFor(name)}" alt=""><span>${safeText(name)} ×${n.toLocaleString("ja-JP")}</span>`;root.append(el)});
+ Object.entries(groups).forEach(([group,items])=>{
+  if(!Object.keys(items).length)return;
+  const section=document.createElement("div");section.className="total-group";
+  const heading=document.createElement("strong");heading.className="total-group-title";heading.textContent=group;section.append(heading);
+  const values=document.createElement("div");values.className="total-group-values";
+  Object.entries(items).forEach(([name,n])=>{const item=document.createElement("span");item.className="total-item";item.textContent=`${name} ×${n.toLocaleString("ja-JP")}`;values.append(item)});
+  section.append(values);root.append(section);
+ });
  if(!root.children.length)root.innerHTML='<span class="small-muted">集計できる報酬がありません</span>';
 }
 function renderCards(){
@@ -105,7 +122,6 @@ function init(){
  $("#backgroundFile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024)return alert("背景画像は3MB以下にしてください");const r=new FileReader();r.onload=()=>updatePref("image",r.result);r.readAsDataURL(f)};
  $("#resetBackgroundBtn").onclick=()=>{delete prefs[game];savePrefs();applyBackground()};
  $("#notifyBtn").onclick=async()=>{if(!("Notification"in window))return alert("このブラウザは通知に対応していません");const p=await Notification.requestPermission();alert(p==="granted"?"通知を許可しました":"通知は許可されませんでした")};
- $("#iconGuide").innerHTML=Object.entries(GAMES[game].items).map(([n,src])=>`<div class="guide-item"><img src="${src}" onerror="this.src='assets/icons/item-generic.svg'"><span>${safeText(n)}</span></div>`).join("");
  setGame(game);refresh();
 }
 document.addEventListener("DOMContentLoaded",init);
