@@ -70,7 +70,7 @@ function renderCards(){
   if(c.claimed)badges.innerHTML+='<span class="badge">交換済み</span>';
   if(isExpired(c))badges.innerHTML+='<span class="badge expired">期限切れ</span>';
   const rewards=node.querySelector(".reward-list");
-  (c.rewards||[]).forEach(r=>{const item=document.createElement("div");item.className="reward-item";const src=GAMES[c.game]?.items[r.name]||"assets/icons/item-generic.svg";item.innerHTML=`<img src="${src}" alt="${safeText(r.name)}" onerror="this.src='assets/icons/item-generic.svg'"><span>${safeText(r.name)}</span><span class="qty">×${Number(r.quantity)||"?"}</span>`;rewards.append(item)});
+  (c.rewards||[]).forEach(r=>{const item=document.createElement("div");item.className="reward-item";item.innerHTML=`<span>${safeText(r.name)}</span><span class="qty">×${Number(r.quantity)||"?"}</span>`;rewards.append(item)});
   if(!(c.rewards||[]).length)rewards.innerHTML='<span class="small-muted">報酬情報なし</span>';
   const expiry=c.expiry?`期限：${new Date(c.expiry).toLocaleString("ja-JP")}`:"期限：不明";
   node.querySelector(".card-meta").textContent=expiry+(c.sourceName?` · 取得元：${c.sourceName}`:"");
