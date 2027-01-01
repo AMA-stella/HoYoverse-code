@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:38:24.309432+00:00",
+  "updatedAt": "2027-01-01T17:30:06.737410+00:00",
   "codes": [
     {
       "game": "genshin",
@@ -215,39 +215,6 @@
       "expiry": null,
       "sourceName": "GameWith",
       "sourceUrl": "https://gamewith.jp/genshin/article/show/231856"
-    },
-    {
-      "game": "zzz",
-      "code": "WITHCECILIA",
-      "rewards": [
-        {
-          "name": "ポリクローム",
-          "quantity": 300
-        },
-        {
-          "name": "ディニー",
-          "quantity": 30000
-        },
-        {
-          "name": "ベテラン調査員の記録",
-          "quantity": 2
-        },
-        {
-          "name": "音動機用エネルギーモジュール",
-          "quantity": 3
-        },
-        {
-          "name": "ディニー",
-          "quantity": 20000
-        },
-        {
-          "name": "音動機用エネルギーモジュール",
-          "quantity": 1
-        }
-      ],
-      "expiry": null,
-      "sourceName": "GameWith",
-      "sourceUrl": "https://gamewith.jp/zenless/452252"
     },
     {
       "game": "zzz",
@@ -570,6 +537,39 @@
       "expiry": null,
       "sourceName": "GameWith",
       "sourceUrl": "https://gamewith.jp/houkaistarrail/article/show/396232"
+    },
+    {
+      "game": "zzz",
+      "code": "WITHCECILIA",
+      "rewards": [
+        {
+          "name": "ポリクローム",
+          "quantity": 300
+        },
+        {
+          "name": "ディニー",
+          "quantity": 30000
+        },
+        {
+          "name": "ベテラン調査員の記録",
+          "quantity": 2
+        },
+        {
+          "name": "音動機用エネルギーモジュール",
+          "quantity": 3
+        },
+        {
+          "name": "ディニー",
+          "quantity": 20000
+        },
+        {
+          "name": "音動機用エネルギーモジュール",
+          "quantity": 1
+        }
+      ],
+      "expiry": null,
+      "sourceName": "GameWith",
+      "sourceUrl": "https://gamewith.jp/zenless/452252"
     }
   ]
 }
